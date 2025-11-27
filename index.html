@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub বাংলা গাইড - নতুনদের জন্য ইন্টারেক্টিভ টিউটোরিয়াল</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --text-tertiary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --border: #30363d;
+            --success: #3fb950;
+            --warning: #d29922;
+            --danger: #f85149;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #home-view {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .topic-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .topic-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .topic-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .content-article {
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .article-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .article-title {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-right: auto;
+        }
+
+        .back-button {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-button:hover {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .article-content {
+            color: var(--text-secondary);
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .analogy-box {
+            background-color: var(--bg-tertiary);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .analogy-title {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-list {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .example-list li {
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .example-list li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background-color: var(--bg-tertiary);
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            color: var(--text-primary);
+            overflow-x: auto;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .article-title {
+                font-size: 1.5rem;
+            }
+            
+            .content-article {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0.5rem;
+            }
+            
+            header {
+                padding: 1.5rem 0;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .topic-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GitHub বাংলা গাইড</h1>
+            <p class="subtitle">একটি ইন্টারেক্টিভ ড্যাশবোর্ড স্টাইলের টিউটোরিয়াল, যেখানে আপনি সহজ বাংলা ভাষায় এবং দৈনন্দিন উদাহরণের মাধ্যমে GitHub শিখবেন</p>
+        </header>
+
+        <!-- Home View / Dashboard -->
+        <div id="home-view" class="view">
+            <div class="topics-grid">
+                <!-- Topic cards will be dynamically generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Content View / Article Display -->
+        <div id="content-view" class="view">
+            <div class="content-article">
+                <div class="article-header">
+                    <h2 class="article-title" id="article-title">আর্টিকেলের শিরোনাম</h2>
+                    <button class="back-button" id="back-button">
+                        <span>হোম পেজে ফিরে যান</span>
+                    </button>
+                </div>
+                <div class="article-content" id="article-content">
+                    <!-- Article content will be dynamically generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>GitHub বাংলা গাইড - নতুনদের জন্য সহজ এবং ইন্টারেক্টিভ টিউটোরিয়াল</p>
+        </footer>
+    </div>
+
+    <script>
+        // Topic data with simplified Bengali content and analogies
+        const topics = [
+            {
+                id: 1,
+                title: "ভূমিকা: গিটহাব আসলে কী?",
+                description: "গিটহাব কী, Git এবং GitHub-এর মধ্যে পার্থক্য, এবং রিপোজিটরি ধারণা নিয়ে আলোচনা",
+                content: `
+                    <div class="section">
+                        <p class="section-content">গিটহাব হলো কোড সংরক্ষণ, পরিচালনা এবং শেয়ার করার জন্য একটি প্ল্যাটফর্ম। এটি প্রোগ্রামার এবং ডেভেলপারদের জন্য একটি ডিজিটাল ওয়ার্কস্পেস হিসেবে কাজ করে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">এটি একটি পারিবারিক ছবি অ্যালবামের মতো</p>
+                            <p class="section-content">আপনার কোড হলো সেই ছবি, Git হলো ক্যামেরাটি যা তারিখ ও সময় রেকর্ড করে, আর GitHub হলো ক্লাউড স্টোরেজ (যেমন Google Photos) যেখানে অ্যালবামটি সংরক্ষিত থাকে এবং সবাই দেখতে পারে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>আপনার ফোনের গ্যালারিতে ছবি সংরক্ষণের মতোই গিটহাবে কোড সংরক্ষণ করা হয়</li>
+                            <li>যেমন ফেসবুকে ছবি আপলোড করে শেয়ার করা যায়, তেমনি গিটহাবে কোড শেয়ার করা যায়</li>
+                            <li>একটি ডিজিটাল লাইব্রেরির মতো যেখানে বইয়ের (কোড) বিভিন্ন সংস্করণ রাখা যায়</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">Git এবং GitHub একই জিনিস নয়। Git হলো ভার্সন কন্ট্রোল সিস্টেম, আর GitHub হলো Git-ভিত্তিক একটি ক্লাউড প্ল্যাটফর্ম। রিপোজিটরি হলো একটি ফোল্ডারের মতো যেখানে আপনার প্রজেক্টের সমস্ত ফাইল এবং ফোল্ডার থাকে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "উদ্দেশ্য: এটি কেন তৈরি করা হয়েছিল?",
+                description: "গিটহাবের ইতিহাস এবং কেন এটি তৈরি করা হয়েছিল সে সম্পর্কে জানুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">গিটহাব তৈরি করা হয়েছিল যাতে ডেভেলপাররা সহজেই তাদের কোড ম্যানেজ করতে পারে, একসাথে কাজ করতে পারে এবং কোডের ইতিহাস ট্র্যাক রাখতে পারে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">এটি আপনার কোডের জন্য একটি সময়-যন্ত্র (Time Machine)</p>
+                            <p class="section-content">যেকোনো মুহূর্তে আপনি অতীতের কোনো পরিবর্তনে ফিরে যেতে পারেন। এটি আপনার শার্টের একটি জরুরি 'আন-ডু' বাটনের মতো—যদি ছিঁড়ে যায়, আপনি নতুন করে না সেলাই করে এক ক্লিকে আগের অবস্থায় ফিরে যেতে পারবেন।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>মাইক্রোসফট ওয়ার্ডের 'আনডু' বাটনের মতো কাজ করে - ভুল হলে সহজে ঠিক করা যায়</li>
+                            <li>ফোনের ব্যাকআপ সিস্টেমের মতো - ডেটা হারিয়ে গেলে পুরোনো ব্যাকআপ থেকে ফিরিয়ে আনা যায়</li>
+                            <li>গেম সেভ পয়েন্টের মতো - কোনো লেভেলে হারলে গেমের পূর্বের অবস্থায় ফিরে যাওয়া যায়</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">গিটহাবের মাধ্যমে ভুল করার ভয় দূর হয়, কারণ আপনি যেকোনো সময় আপনার কোডের পূর্বের ভার্সনে ফিরে যেতে পারেন। এটি দলের সাথে কাজ করা সহজ করে এবং প্রত্যেকের কাজ ট্র্যাক করা যায়।</p>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "প্রতিষ্ঠাতা: গিটহাবের পেছনের মানুষজন",
+                description: "গিটহাবের প্রতিষ্ঠাতা এবং মাইক্রোসফটের অধিগ্রহণ সম্পর্কে জানুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">গিটহাব ২০০৮ সালে টম প্রেস্টন-ওয়ার্নার, ক্রিস ওয়ানস্ট্রাথ, পিজে হাইয়েট এবং স্কট চ্যাকন创立 করেছিলেন। ২০১৮ সালে মাইক্রোসফট গিটহাব কিনে নেয়।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি পরিবারের মতো</p>
+                            <p class="section-content">যেমন একটি পরিবারে বাবা-মা সন্তানদের লালন-পালন করেন, তেমনি গিটহাবের প্রতিষ্ঠাতারা এই প্ল্যাটফর্মটি তৈরি ও বড় করেছেন। পরে মাইক্রোসফট এই 'পরিবারটিকে' কিনে নেয় এবং আরও উন্নত করে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি ছোট দোকান থেকে বড় শপিং মলে পরিণত হওয়ার গল্পের মতো</li>
+                            <li>একটি স্টার্টআপ কোম্পানি যা ধীরে ধীরে বিশ্বব্যাপী সাফল্য অর্জন করে</li>
+                            <li>একটি স্থানীয় রেস্তোরাঁ যা পরে একটি বিখ্যাত ফ্র্যাঞ্চাইজে পরিণত হয়</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">গিটহাব শুরু হয়েছিল একটি ছোট প্রজেক্ট হিসেবে, কিন্তু সময়ের সাথে সাথে এটি বিশ্বের সবচেয়ে বড় ডেভেলপার কমিউনিটিতে পরিণত হয়েছে। মাইক্রোসফটের অধিগ্রহণের পরেও গিটহাব তার স্বাধীনতা বজায় রেখেছে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "মূল কাজ: হোস্টিং, ভার্সন কন্ট্রোল, সহযোগিতা",
+                description: "গিটহাবের তিনটি প্রধান কাজ সম্পর্কে জানুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">গিটহাব তিনটি প্রধান কাজ করে: কোড হোস্টিং, ভার্সন কন্ট্রোল এবং দলের সাথে সহযোগিতা। এই তিনটি ফিচার একসাথে কাজ করে একটি শক্তিশালী ডেভেলপমেন্ট প্ল্যাটফর্ম তৈরি করে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি ব্যাংক ভল্ট, সিসিটিভি ক্যামেরা এবং টিম স্পোর্টস গেম</p>
+                            <p class="section-content">একটি ব্যাংক ভল্ট (হোস্টিং) আপনার কোড নিরাপদে সংরক্ষণ করে, একটি সিসিটিভি ক্যামেরা (ভার্সন কন্ট্রোল) প্রতিটি পরিবর্তন রেকর্ড করে, এবং একটি টিম স্পোর্টস গেম (সহযোগিতা) দলের সাথে কাজ করতে সাহায্য করে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li><span class="highlight">হোস্টিং:</span> ব্যাংক লকারের মতো যেখানে আপনার মূল্যবান জিনিসপত্র রাখা হয়</li>
+                            <li><span class="highlight">ভার্সন কন্ট্রোল:</span> ডায়েরি লেখার মতো যেখানে প্রতিদিনের কাজ লিখে রাখা হয়</li>
+                            <li><span class="highlight">সহযোগিতা:</span> একটি গ্রুপ প্রজেক্টের মতো যেখানে সবাই মিলে কাজ করে</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">এই তিনটি ফাংশন একসাথে কাজ করার কারণে গিটহাব এত শক্তিশালী। হোস্টিং আপনার কোড সংরক্ষণ করে, ভার্সন কন্ট্রোল ইতিহাস রাখে, এবং সহযোগিতা ফিচার দলের কাজকে সহজ করে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Git বেসিক্স: Git-এর সাথে সংযোগ",
+                description: "Git-এর বেসিক কমান্ড যেমন git init, git add, git commit শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">Git হলো ভার্সন কন্ট্রোল সিস্টেম যা গিটহাবের মূল ইঞ্জিন। git init, git add, এবং git commit হলো Git-এর সবচেয়ে গুরুত্বপূর্ণ তিনটি কমান্ড।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি ডাকঘর প্রক্রিয়ার মতো</p>
+                            <p class="section-content">ওয়ার্কিং ডিরেক্টরি (চিঠি লেখা), স্টেজিং এরিয়া (খামে ভরে প্রস্তুত করা), কমিট (চিঠির উপর সিল ও তারিখ মেরে দেওয়া)।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li><span class="highlight">git init:</span> একটি নতুন নোটবুক শুরু করার মতো</li>
+                            <li><span class="highlight">git add:</span> কেনাকাটার জন্য জিনিসপত্র কার্টে রাখার মতো</li>
+                            <li><span class="highlight">git commit:</span> কেনাকাটা শেষে বিল পরিশোধ করার মতো</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ কমান্ড</h3>
+                        <div class="code-block">
+                            git init - একটি নতুন রিপোজিটরি শুরু করে<br>
+                            git add . - সব ফাইল স্টেজিং এরিয়ায় যোগ করে<br>
+                            git commit -m "Your message" - পরিবর্তনগুলো সংরক্ষণ করে
+                        </div>
+                        <p class="section-content">এই তিনটি কমান্ড Git ব্যবহারের ভিত্তি। প্রথমে রিপোজিটরি শুরু করুন, তারপর ফাইল যোগ করুন, এবং শেষে পরিবর্তনগুলো কমিট করুন।</p>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "কোড আপলোড/ডাউনলোড (Push ও Pull)",
+                description: "কিভাবে গিটহাবে কোড আপলোড এবং ডাউনলোড করতে হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">Push এবং Pull হলো Git-এর দুটি গুরুত্বপূর্ণ কমান্ড যা গিটহাবের সাথে আপনার লোকাল কম্পিউটারের সংযোগ স্থাপন করে। Push কোড আপলোড করে, Pull কোড ডাউনলোড করে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">চিঠি পাঠানো (Push) ও চিঠি গ্রহণ করা (Pull)</p>
+                            <p class="section-content">'Push' করার আগে কেন 'Commit' জরুরি (সিল মারা চিঠি ছাড়া কেউ নেবে না)। আপনি চিঠি লিখে (commit) তারপর ডাকঘরে জমা দেন (push), এবং অন্যের চিঠি সংগ্রহ করেন (pull)।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li><span class="highlight">Push:</span> ক্লাউড স্টোরেজে ফাইল আপলোড করার মতো</li>
+                            <li><span class="highlight">Pull:</span> ক্লাউড থেকে ফাইল ডাউনলোড করার মতো</li>
+                            <li><span class="highlight">Commit before Push:</span> পার্সেল পাঠানোর আগে তা ভালোভাবে প্যাক করা</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ কমান্ড</h3>
+                        <div class="code-block">
+                            git push origin main - কোড গিটহাবে আপলোড করে<br>
+                            git pull origin main - গিটহাব থেকে কোড ডাউনলোড করে
+                        </div>
+                        <p class="section-content">Push করার আগে অবশ্যই Commit করতে হবে, নাহলে কোড আপলোড হবে না। Pull করার সময় সতর্ক থাকুন, কারণ এটি আপনার লোকাল ফাইলগুলিকে ওভাররাইট করতে পারে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                title: "পুল রিকোয়েস্ট (Pull Requests) ও এর কাজ",
+                description: "পুল রিকোয়েস্ট কী এবং কেন এটি ব্যবহার করা হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">পুল রিকোয়েস্ট হলো গিটহাবের একটি শক্তিশালী ফিচার যা আপনাকে অন্য ডেভেলপারদের কোড রিভিউ করার এবং পরিবর্তন অনুমোদন করার সুযোগ দেয়। এটি দলের কাজের গুণমান বজায় রাখতে সাহায্য করে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">শিক্ষকের কাছে হোমওয়ার্ক জমা দেওয়া</p>
+                            <p class="section-content">আপনি আপনার শিক্ষকের কাছে একটি চূড়ান্ত রিপোর্ট জমা দিচ্ছেন। আপনি বলছেন, "স্যার, আমি এই পরিবর্তনগুলো করেছি, দয়া করে দেখুন এবং যদি ঠিক থাকে, তবে এটিকে মূল ফাইলে যোগ করুন (Merge)।"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি ম্যাগাজিনে আর্টিকেল জমা দেওয়ার প্রক্রিয়ার মতো - সম্পাদক প্রথমে রিভিউ করেন</li>
+                            <li>কোম্পানিতে ছুটির আবেদন করার মতো - ম্যানেজার প্রথমে অনুমোদন করেন</li>
+                            <li>বাড়িতে পরিবর্তন করার প্রস্তাব দেওয়ার মতো - পরিবারের সদস্যরা ভোট দেন</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">পুল রিকোয়েস্টের মাধ্যমে কোড রিভিউ করা হয়, যা বাগ কমাতে এবং কোডের গুণমান বাড়াতে সাহায্য করে। এটি দলের সদস্যদের মধ্যে জ্ঞান শেয়ার করারও একটি ভালো উপায়।</p>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                title: "ইস্যু ট্র্যাকিং: বাগ ও কাজের ব্যবস্থাপনা",
+                description: "কিভাবে গিটহাবে ইস্যু ট্র্যাক করতে হয় এবং কাজ ব্যবস্থাপনা করতে হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">ইস্যু ট্র্যাকিং হলো গিটহাবের একটি গুরুত্বপূর্ণ ফিচার যা আপনাকে বাগ রিপোর্ট, ফিচার রিকোয়েস্ট এবং সাধারণ কাজ ট্র্যাক করতে সাহায্য করে। এটি প্রজেক্ট ম্যানেজমেন্টের একটি শক্তিশালী টুল।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি রেস্তোরাঁর অভিযোগ বক্স বা পরিবারের ফ্রিজের টাস্ক লিস্ট</p>
+                            <p class="section-content">প্রতিটি 'ইস্যু' হলো একটি সমস্যা বা একটি কাজ। যেমন রেস্তোরাঁয় খাবারের সমস্যা রিপোর্ট করা, বা বাড়ির ফ্রিজে লিখে রাখা কী কী কিনতে হবে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>হোটেলের অভিযোগ বইয়ের মতো - সমস্যাগুলো লিখে রাখা হয়</li>
+                            <li>শপিং লিস্টের মতো - কী কী কিনতে হবে তা ট্র্যাক করা</li>
+                            <li>টু-ডু লিস্টের মতো - কোন কাজগুলো সম্পন্ন করতে হবে</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">ইস্যুগুলিকে লেবেল দিয়ে ক্যাটাগরাইজ করা যায় (বাগ, ফিচার, ইত্যাদি) এবং অ্যাসাইন করা যায় (কে এই ইস্যুটি সমাধান করবেন)। এটি প্রজেক্টের অগ্রগতি ট্র্যাক করতে সাহায্য করে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                title: "ব্রাঞ্চিং: কোডের সমান্তরাল লাইন",
+                description: "ব্রাঞ্চিং কী এবং কেন এটি গুরুত্বপূর্ণ শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">ব্রাঞ্চিং আপনাকে মূল কোডবেস থেকে আলাদাভাবে কাজ করতে দেয়। এটি নতুন ফিচার ডেভেলপ বা বাগ ফিক্স করার সময় মূল কোডকে সুরক্ষিত রাখে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একই গল্পের দুটি আলাদা সংস্করণ লেখা</p>
+                            <p class="section-content">এক বন্ধু একটি নতুন চরিত্র (ফিচার) নিয়ে কাজ করছে, আপনি মূল গল্পে ব্যাকরণগত ত্রুটি (বাগ ফিক্স) ঠিক করছেন। মূল গল্পটি অক্ষত আছে এবং উভয়েই আলাদাভাবে কাজ করতে পারছেন।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি বইয়ের ড্রাফ্ট এবং ফাইনাল কপির মতো</li>
+                            <li>একটি রেসিপির মূল সংস্করণ এবং পরিবর্তিত সংস্করণ</li>
+                            <li>একটি গানের মূল ভার্সন এবং রিমিক্স ভার্সন</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">'main' ব্রাঞ্চকে সর্বদা সুরক্ষিত রাখা গুরুত্বপূর্ণ। নতুন কাজের জন্য সবসময় নতুন ব্রাঞ্চ তৈরি করুন এবং কাজ শেষ হলে পুল রিকোয়েস্টের মাধ্যমে মূল ব্রাঞ্চে মার্জ করুন।</p>
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                title: "সহযোগিতা: দলের সাথে কাজ করার পদ্ধতি",
+                description: "কিভাবে গিটহাবে দলের সাথে সহযোগিতা করতে হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">গিটহাব দলের সাথে কাজ করা সহজ করে তোলে। বিভিন্ন ভূমিকা (Owner, Contributor) এবং যোগাযোগের টুলের মাধ্যমে দল কার্যকরভাবে কাজ করতে পারে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি রান্নাঘরের দলীয় রান্না</p>
+                            <p class="section-content">প্রত্যেকে একটি ভিন্ন রেসিপি (ব্রাঞ্চ) নিয়ে কাজ করছে, কিন্তু একটি কেন্দ্রীয় রেসিপি বই (main) আছে। সবাই সহযোগিতা করে ভুল ঠিক করছে এবং নতুন রেসিপি যোগ করছে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি ব্যান্ড দলের মতো - প্রত্যেকে নিজের ইনস্ট্রুমেন্ট বাজায়</li>
+                            <li>একটি কনস্ট্রাকশন টিমের মতো - প্রত্যেকে নিজের কাজ করে</li>
+                            <li>একটি রেস্তোরাঁর কিচেন টিমের মতো - শেফ, সহকারী শেফ, ইত্যাদি</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">গিটহাবে বিভিন্ন ভূমিকা রয়েছে: Owner (মালিক), Maintainer (রক্ষণাবেক্ষণকারী), Contributor (অবদানকারী)। ভালো যোগাযোগ এবং কোড রিভিউ দলের কাজের গুণমান বাড়ায়।</p>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                title: "ওপেন সোর্স: কীভাবে অবদান রাখবেন?",
+                description: "ওপেন সোর্স প্রজেক্টে কীভাবে অবদান রাখতে হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">ওপেন সোর্স মানে সোর্স কোড সবার জন্য উন্মুক্ত। যে কেউ কোড দেখতে, ব্যবহার করতে, পরিবর্তন করতে এবং উন্নত করতে পারে। গিটহাব ওপেন সোর্স কমিউনিটির কেন্দ্রবিন্দু।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি পাবলিক খেলার মাঠ</p>
+                            <p class="section-content">সবাই এটি ব্যবহার করতে পারে, এবং যে কেউ এসে একটি ভাঙা দোলনা ঠিক করতে পারে (অবদান)। Forking হলো মাঠের একটি ছোট মডেল নিজের বাড়িতে তৈরি করা, যেখানে আপনি পরিবর্তন করে পরে মূল মাঠে প্রয়োগ করতে পারেন।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি কমিউনিটি গার্ডেনের মতো - সবাই যত্ন নেয়</li>
+                            <li>উইকিপিডিয়ার মতো - সবাই জ্ঞান শেয়ার করে</li>
+                            <li>একটি পাবলিক লাইব্রেরির মতো - সবাই ব্যবহার করতে পারে</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ ধাপ</h3>
+                        <p class="section-content">ওপেন সোর্সে অবদান রাখার ধাপ: ১. প্রজেক্ট ফোর্ক করুন, ২. আপনার লোকাল মেশিনে ক্লোন করুন, ৩. পরিবর্তন করুন, ৪. কমিট এবং পুশ করুন, ৫. পুল রিকোয়েস্ট তৈরি করুন।</p>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                title: "ডকুমেন্টেশন: README.md লেখা",
+                description: "কিভাবে একটি ভালো README.md ফাইল লিখতে হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">README.md হলো আপনার প্রজেক্টের প্রথম ইম্প্রেশন। এটি ব্যাখ্যা করে আপনার প্রজেক্ট কী, কীভাবে ব্যবহার করতে হবে এবং কীভাবে অবদান রাখতে হবে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">আপনার নতুন কেনা জামার ইনস্ট্রাকশন লেবেল</p>
+                            <p class="section-content">এটি বলে দেয় জামাটি কী দিয়ে তৈরি, কীভাবে ব্যবহার করতে হবে এবং কীভাবে ধুতে হবে। README.md হলো প্রজেক্ট ব্যবহারের নির্দেশিকা যা নতুন ব্যবহারকারীদের সাহায্য করে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি রেসিপি বইয়ের মতো - উপাদান এবং প্রস্তুত প্রণালী বর্ণনা করে</li>
+                            <li>একটি পণ্যের ম্যানুয়ালের মতো - কীভাবে ব্যবহার করতে হয়</li>
+                            <li>একটি ট্যুর গাইডের মতো - গুরুত্বপূর্ণ তথ্য দেয়</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">একটি আদর্শ README-তে যা থাকা উচিত</h3>
+                        <p class="section-content">প্রজেক্টের শিরোনাম, বর্ণনা, ইনস্টলেশন নির্দেশিকা, ব্যবহারের উপায়, অবদান রাখার নির্দেশিকা, লাইসেন্স তথ্য, এবং কন্টাক্ট তথ্য।</p>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                title: "রিলিজ ও আপডেট: প্রজেক্ট ভার্সন ব্যবস্থাপনা",
+                description: "কিভাবে গিটহাবে প্রজেক্ট রিলিজ এবং ভার্সন ম্যানেজ করতে হয় শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">রিলিজ হলো আপনার প্রজেক্টের একটি নির্দিষ্ট ভার্সন যা ব্যবহারকারীদের জন্য প্রস্তুত। এটি একটি স্থিতিশীল 'পয়েন্ট ইন টাইম' যা পরিবর্তনগুলো ট্র্যাক করতে সাহায্য করে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">ভিডিও গেমের ভার্সন</p>
+                            <p class="section-content">যখন গেমটি v1.0 থেকে v1.1-এ যায়, তখন কী কী ঠিক করা হয়েছে বা নতুন কী যুক্ত হয়েছে, তা বলা হয়। প্রতিটি ভার্সন একটি নির্দিষ্ট সময়ে গেমের অবস্থাকে প্রতিনিধিত্ব করে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>একটি বইয়ের সংস্করণের মতো - দ্বিতীয় সংস্করণ, তৃতীয় সংস্করণ</li>
+                            <li>একটি সফটওয়্যার আপডেটের মতো - নতুন ফিচার এবং বাগ ফিক্স</li>
+                            <li>একটি মুভির সিক্যুয়েলের মতো - পরবর্তী অংশ</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">'ট্যাগ' (Tag) ব্যবহার করে আপনি নির্দিষ্ট কমিটগুলোকে মার্ক করতে পারেন (যেমন v1.0, v1.1)। রিলিজ নোটগুলো ব্যাখ্যা করে কী নতুন, কী ঠিক করা হয়েছে, এবং কীভাবে আপগ্রেড করতে হবে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                title: "অটোমেশন: গিটহাব অ্যাকশনসের সাথে পরিচিতি",
+                description: "গিটহাব অ্যাকশনস কী এবং কীভাবে এটি CI/CD-তে সাহায্য করে শিখুন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">গিটহাব অ্যাকশনস হলো একটি অটোমেশন টুল যা আপনাকে সরাসরি গিটহাবে CI/CD (Continuous Integration/Continuous Deployment) পাইপলাইন তৈরি করতে দেয়।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">একটি স্বয়ংক্রিয় কফি মেকার</p>
+                            <p class="section-content">আপনি শুধুমাত্র কफি বিন ঢেলে একবার প্রোগ্রাম করে দেন। এরপর যখনই আপনি সুইচ চাপেন (কোড পুশ), এটি স্বয়ংক্রিয়ভাবে কফি তৈরি করে দেয় (টেস্ট ও ডিপ্লয়মেন্ট)।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">দৈনন্দিন জীবনের উদাহরণ</h3>
+                        <ul class="example-list">
+                            <li>ডিশওয়াশার মেশিনের মতো - আপনি প্লেট রাখেন, এটি নিজে থেকে ধুয়ে দেয়</li>
+                            <li>স্মার্ট হোম সিস্টেমের মতো - নির্দিষ্ট সময়ে লাইট অন/অফ করে</li>
+                            <li>ক্রোন জবের মতো - নির্দিষ্ট সময়ে নির্দিষ্ট কাজ করে</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">গুরুত্বপূর্ণ তথ্য</h3>
+                        <p class="section-content">গিটহাব অ্যাকশনস CI/CD-এর সহজ ধারণা বাস্তবায়ন করে - কোড পরিবর্তন হলে স্বয়ংক্রিয়ভাবে টেস্ট চালানো এবং ডিপ্লয় করা। এটি সময় বাঁচায় এবং মান নিশ্চিত করে।</p>
+                    </div>
+                `
+            },
+            {
+                id: 15,
+                title: "উপসংহার: সারসংক্ষেপ ও পরবর্তী ধাপ",
+                description: "গিটহাব শেখার সারসংক্ষেপ এবং পরবর্তী কী করবেন",
+                content: `
+                    <div class="section">
+                        <p class="section-content">আপনি এখন গিটহাবের বেসিক ধারণাগুলো শিখেছেন। এটি একটি শক্তিশালী টুল যা আপনার কোডিং যাত্রাকে সহজ এবং আরও কার্যকর করতে পারে।</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">সহজ উপমা</h3>
+                        <div class="analogy-box">
+                            <p class="analogy-title">সাইকেল চালানো শেখা</p>
+                            <p class="section-content">প্রথমে এটি কঠিন মনে হয়, কিন্তু একবার শিখে গেলে আপনি এটি সহজেই ব্যবহার করতে পারেন। গিটহাবও তেমন - প্রথমে জটিল মনে হতে পারে, কিন্তু ব্যবহার করতে করতে এটি আপনার দ্বিতীয় প্রকৃতিতে পরিণত হবে।</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">পরবর্তী ধাপের জন্য সহজ পরামর্শ</h3>
+                        <ul class="example-list">
+                            <li>একটি গিটহাব অ্যাকাউন্ট তৈরি করুন</li>
+                            <li>আপনার প্রথম রিপোজিটরি তৈরি করুন</li>
+                            <li>একটি সরল README.md ফাইল লিখুন</li>
+                            <li>কিছু কোড যোগ করুন এবং কমিট করুন</li>
+                            <li>একটি ওপেন সোর্স প্রজেক্টে ছোট অবদান রাখার চেষ্টা করুন</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">চূড়ান্ত উৎসাহ</h3>
+                        <p class="section-content">গিটহাব শেখা একটি যাত্রা, এবং আপনি ইতিমধ্যে প্রথম গুরুত্বপূর্ণ ধাপগুলো সম্পন্ন করেছেন। ভয় পাবেন না, পরীক্ষা-নিরীক্ষা করুন, ভুল করুন এবং শিখতে থাকুন। গিটহাব কমিউনিটি সর্বদা নতুনদের সাহায্য করতে প্রস্তুত!</p>
+                    </div>
+                `
+            }
+        ];
+
+        // DOM Elements
+        const homeView = document.getElementById('home-view');
+        const contentView = document.getElementById('content-view');
+        const topicsGrid = document.querySelector('.topics-grid');
+        const articleTitle = document.getElementById('article-title');
+        const articleContent = document.getElementById('article-content');
+        const backButton = document.getElementById('back-button');
+
+        // Generate topic cards
+        function generateTopicCards() {
+            topicsGrid.innerHTML = '';
+            
+            topics.forEach(topic => {
+                const topicCard = document.createElement('div');
+                topicCard.className = 'topic-card';
+                topicCard.setAttribute('data-topic-id', topic.id);
+                
+                topicCard.innerHTML = `
+                    <div class="topic-number">${topic.id}</div>
+                    <h3 class="topic-title">${topic.title}</h3>
+                    <p class="topic-description">${topic.description}</p>
+                `;
+                
+                topicCard.addEventListener('click', () => showArticle(topic.id));
+                topicsGrid.appendChild(topicCard);
+            });
+        }
+
+        // Show article based on topic ID
+        function showArticle(topicId) {
+            const topic = topics.find(t => t.id === topicId);
+            
+            if (topic) {
+                articleTitle.textContent = topic.title;
+                articleContent.innerHTML = topic.content;
+                
+                homeView.style.display = 'none';
+                contentView.style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Back to home view
+        backButton.addEventListener('click', () => {
+            contentView.style.display = 'none';
+            homeView.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+        // Initialize the app
+        function init() {
+            generateTopicCards();
+        }
+
+        // Start the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
